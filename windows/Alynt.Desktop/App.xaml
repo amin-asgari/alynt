@@ -1,0 +1,165 @@
+<Application
+    x:Class="Alynt.Desktop.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    RequestedTheme="Dark">
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+
+        <Color x:Key="AlyntBackgroundColor">#FF07070B</Color>
+        <Color x:Key="AlyntSurfaceColor">#FF0E1017</Color>
+        <Color x:Key="AlyntSurfaceRaisedColor">#FF141721</Color>
+        <Color x:Key="AlyntPrimaryColor">#FF7C5CFC</Color>
+        <Color x:Key="AlyntPrimarySoftColor">#FF241C49</Color>
+        <Color x:Key="AlyntSecondaryColor">#FF5CE1E6</Color>
+        <Color x:Key="AlyntTextColor">#FFFFFFFF</Color>
+        <Color x:Key="AlyntMutedColor">#FFA8ADBD</Color>
+        <Color x:Key="AlyntOutlineColor">#FF292D3A</Color>
+        <Color x:Key="AlyntSuccessColor">#FF38D9A9</Color>
+        <Color x:Key="AlyntWarningColor">#FFF6C85F</Color>
+        <Color x:Key="AlyntErrorColor">#FFFF6B81</Color>
+
+        <SolidColorBrush x:Key="AlyntBackgroundBrush" Color="{StaticResource AlyntBackgroundColor}" />
+        <SolidColorBrush x:Key="AlyntSurfaceBrush" Color="{StaticResource AlyntSurfaceColor}" />
+        <SolidColorBrush x:Key="AlyntSurfaceRaisedBrush" Color="{StaticResource AlyntSurfaceRaisedColor}" />
+        <SolidColorBrush x:Key="AlyntPrimaryBrush" Color="{StaticResource AlyntPrimaryColor}" />
+        <SolidColorBrush x:Key="AlyntPrimarySoftBrush" Color="{StaticResource AlyntPrimarySoftColor}" />
+        <SolidColorBrush x:Key="AlyntSecondaryBrush" Color="{StaticResource AlyntSecondaryColor}" />
+        <SolidColorBrush x:Key="AlyntTextBrush" Color="{StaticResource AlyntTextColor}" />
+        <SolidColorBrush x:Key="AlyntMutedBrush" Color="{StaticResource AlyntMutedColor}" />
+        <SolidColorBrush x:Key="AlyntOutlineBrush" Color="{StaticResource AlyntOutlineColor}" />
+        <SolidColorBrush x:Key="AlyntSuccessBrush" Color="{StaticResource AlyntSuccessColor}" />
+        <SolidColorBrush x:Key="AlyntWarningBrush" Color="{StaticResource AlyntWarningColor}" />
+        <SolidColorBrush x:Key="AlyntErrorBrush" Color="{StaticResource AlyntErrorColor}" />
+
+        <Style x:Key="AlyntCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource AlyntSurfaceRaisedBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource AlyntOutlineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="Padding" Value="20" />
+        </Style>
+
+        <Style x:Key="AlyntCompactCardStyle" TargetType="Border" BasedOn="{StaticResource AlyntCardStyle}">
+            <Setter Property="Padding" Value="14" />
+            <Setter Property="CornerRadius" Value="12" />
+        </Style>
+
+        <Style x:Key="AlyntFeatureTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource AlyntTextBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <Style x:Key="AlyntPrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource AlyntPrimaryBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource AlyntTextBrush}" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="MinHeight" Value="44" />
+            <Setter Property="Padding" Value="20,10" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+
+        <Style x:Key="AlyntSecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource AlyntPrimarySoftBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource AlyntTextBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource AlyntPrimaryBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="MinHeight" Value="40" />
+            <Setter Property="Padding" Value="16,8" />
+        </Style>
+
+        <Style x:Key="AlyntQuietButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{StaticResource AlyntMutedBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource AlyntOutlineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="MinHeight" Value="40" />
+            <Setter Property="Padding" Value="16,8" />
+        </Style>
+
+        <Style x:Key="AlyntCompactToggleStyle" TargetType="ToggleButton">
+            <Setter Property="Width" Value="48" />
+            <Setter Property="Height" Value="28" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="UseSystemFocusVisuals" Value="True" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Grid x:Name="ToggleRoot">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal" />
+                                    <VisualState x:Name="PointerOver">
+                                        <VisualState.Setters>
+                                            <Setter Target="ToggleRoot.Opacity" Value="0.9" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Pressed">
+                                        <VisualState.Setters>
+                                            <Setter Target="ToggleRoot.Opacity" Value="0.78" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Disabled">
+                                        <VisualState.Setters>
+                                            <Setter Target="ToggleRoot.Opacity" Value="0.42" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                                <VisualStateGroup x:Name="CheckStates">
+                                    <VisualState x:Name="Unchecked" />
+                                    <VisualState x:Name="Checked">
+                                        <VisualState.Setters>
+                                            <Setter Target="ToggleTrack.Background" Value="{StaticResource AlyntPrimaryBrush}" />
+                                            <Setter Target="ToggleTrack.BorderBrush" Value="{StaticResource AlyntPrimaryBrush}" />
+                                            <Setter Target="ToggleThumb.HorizontalAlignment" Value="Right" />
+                                            <Setter Target="ToggleThumb.Fill" Value="{StaticResource AlyntTextBrush}" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="Indeterminate" />
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+                            <Border
+                                x:Name="ToggleTrack"
+                                Background="{StaticResource AlyntOutlineBrush}"
+                                BorderBrush="#FF3A3F4F"
+                                BorderThickness="1"
+                                CornerRadius="14">
+                                <Ellipse
+                                    x:Name="ToggleThumb"
+                                    Width="20"
+                                    Height="20"
+                                    Margin="3"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Fill="{StaticResource AlyntMutedBrush}" />
+                            </Border>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="AlyntSectionTitleStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource AlyntTextBrush}" />
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+
+        <Style x:Key="AlyntBodyStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource AlyntMutedBrush}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

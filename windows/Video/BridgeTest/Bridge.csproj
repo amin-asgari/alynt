@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+<ItemGroup>
+<Compile Include="../../Alynt.Desktop/Services/VideoCodec.cs" />
+<Compile Include="../../Alynt.Desktop/Diagnostics/StartupLog.cs" />
+<Compile Include="../../Alynt.Desktop/Networking/MediaProtocol.cs" />
+<None Include="../bin/AlyntVideo.dll" Link="AlyntVideo.dll" CopyToOutputDirectory="Always" />
+</ItemGroup>
+</Project>

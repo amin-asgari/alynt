@@ -1,0 +1,98 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+      Name="Alynt"
+      Manufacturer="Alynt"
+      Version="$(var.AlyntVersion)"
+      UpgradeCode="A35B37A7-D415-4D0A-BA98-A79313074D34"
+      Scope="perMachine"
+      InstallerVersion="500"
+      Compressed="yes">
+
+    <SummaryInformation Description="Alynt desktop and virtual camera" />
+    <Property Id="INSTALLFOLDER" Secure="yes" />
+    <Property Id="SAVEDFOLDER" Secure="yes">
+      <RegistrySearch Id="PreviousFolder" Root="HKLM" Key="Software\Alynt" Name="InstallFolder" Type="raw" Bitness="always64" />
+    </Property>
+    <SetProperty Id="INSTALLFOLDER" Value="[SAVEDFOLDER]" After="AppSearch" Sequence="both"
+        Condition="SAVEDFOLDER AND NOT INSTALLFOLDER" />
+    <SetProperty Id="ARPINSTALLLOCATION" Value="[INSTALLFOLDER]" After="CostFinalize" Sequence="execute" />
+    <Property Id="SKIPCAMERA" Secure="yes" />
+    <Property Id="CAMERAOWNED" Secure="yes">
+      <RegistrySearch Id="OwnedSource" Root="HKLM" Key="Software\Alynt" Name="CameraOwned" Type="raw" Bitness="always64" />
+    </Property>
+    <MajorUpgrade
+        AllowSameVersionUpgrades="yes"
+        DowngradeErrorMessage="A newer Alynt version is already installed."
+        MigrateFeatures="no" Schedule="afterInstallInitialize" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="medium" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="Alynt" />
+      <!-- Keep the system camera COM server under Program Files on custom drive installs. -->
+      <Directory Id="MEDIAFOLDER" Name="Alynt">
+        <Directory Id="CAMERADIR" Name="Camera" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="Alynt" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+
+    <Feature Id="Main" Title="Alynt Desktop" Level="1" AllowAbsent="no">
+      <ComponentGroupRef Id="AppComponents" />
+      <ComponentGroupRef Id="CameraComponents" />
+      <ComponentGroupRef Id="DesktopFiles" />
+    </Feature>
+    <Feature Id="DesktopLink" Title="Desktop shortcut" Level="1">
+      <Component Id="AlyntDesktopShortcut" Directory="DesktopFolder" Guid="4E283C09-2BE6-4521-BB04-5D53271E862B">
+        <Shortcut Id="AlyntDesktopLink" Name="Alynt" Target="[#AlyntDesktopExe]"
+            WorkingDirectory="INSTALLFOLDER" Description="Alynt desktop client" Advertise="no" />
+        <RegistryValue Root="HKLM" Key="Software\Alynt" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </Feature>
+
+    <ComponentGroup Id="AppComponents">
+    <Component Id="AlyntMainExecutable" Directory="INSTALLFOLDER" Guid="2FD7DA49-1F43-4DCF-A92A-5A9A08E8687A">
+      <File Id="AlyntDesktopExe" Source="$(var.PublishDir)\Alynt.Desktop.exe" KeyPath="yes">
+        <Shortcut
+            Id="AlyntStartMenuShortcut"
+            Directory="ApplicationProgramsFolder"
+            Name="Alynt"
+            Description="Alynt desktop client"
+            WorkingDirectory="INSTALLFOLDER"
+            Advertise="no" />
+      </File>
+      <RemoveFolder Id="RemoveAlyntStartMenuFolder" Directory="ApplicationProgramsFolder" On="uninstall" />
+      <RegistryValue Root="HKLM" Key="Software\Alynt" Name="InstallFolder" Type="string" Value="[INSTALLFOLDER]" />
+      <RegistryValue
+          Root="HKLM"
+          Key="Software\Alynt"
+          Name="InstallVersion"
+          Type="string"
+          Value="$(var.AlyntVersion)" />
+    </Component>
+
+    </ComponentGroup>
+    <ComponentGroup Id="DesktopFiles">
+    <Files Include="$(var.PublishDir)\**" Directory="INSTALLFOLDER">
+      <Exclude Files="$(var.PublishDir)\Alynt.Desktop.exe" />
+      <Exclude Files="$(var.PublishDir)\*.pdb" />
+      <Exclude Files="$(var.PublishDir)\**\*.pdb" />
+    </Files>
+    </ComponentGroup>
+    <ComponentGroup Id="CameraComponents">
+
+    <Component Id="AlyntCamera" Directory="CAMERADIR" Guid="6035470D-C185-4E8D-82CB-821B05C1A41A"
+        Condition="NOT SKIPCAMERA OR CAMERAOWNED">
+      <File Id="CameraDll" Source="$(var.CameraDll)" KeyPath="yes" />
+      <RegistryValue Root="HKLM" Key="Software\Classes\CLSID\{8A332858-C89B-4FA9-AB95-90FDBE331D41}\InprocServer32"
+          Value="[#CameraDll]" Type="string" />
+      <RegistryValue Root="HKLM" Key="Software\Classes\CLSID\{8A332858-C89B-4FA9-AB95-90FDBE331D41}\InprocServer32"
+          Name="ThreadingModel" Type="string" Value="Both" />
+      <RegistryValue Root="HKLM" Key="Software\Alynt" Name="CameraOwned" Type="integer" Value="1" />
+    </Component>
+    </ComponentGroup>
+  </Package>
+</Wix>

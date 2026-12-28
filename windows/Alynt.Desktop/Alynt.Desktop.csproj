@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>1.4.0</Version>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <DebugSymbols Condition="'$(Configuration)' == 'Release'">false</DebugSymbols>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>Alynt.Desktop</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Alynt.ico</ApplicationIcon>
+    <Platforms>x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <UseWinUI>true</UseWinUI>
+    <WinUISDKReferences>false</WinUISDKReferences>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>false</WindowsAppSDKSelfContained>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <UseSystemDrawing>true</UseSystemDrawing>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\Setup\Licenses\*.txt;..\Camera\*LICENSE.txt;..\Camera\WIL-ThirdPartyNotices.txt.txt;..\Camera\ORIGIN.txt"
+             Link="Licenses\%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+    <Manifest Include="$(ApplicationManifest)" />
+    <Content Include="Assets\Alynt.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.9457" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.6.4" />
+    <PackageReference Include="NAudio" Version="3.1.0" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Platform)' == 'x64'">
+    <Content Include="..\Camera\bin\AlyntCameraHost.dll" Link="AlyntCameraHost.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\Video\bin\AlyntVideo.dll" Link="AlyntVideo.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="BuildAlyntVideo" BeforeTargets="PrepareForBuild" Condition="'$(Platform)' == 'x64'"
+      Inputs="$(MSBuildProjectDirectory)\..\Video\Video.cpp;$(MSBuildProjectDirectory)\..\Video\build.cmd"
+      Outputs="$(MSBuildProjectDirectory)\..\Video\bin\AlyntVideo.dll">
+    <Exec Command="&quot;$(MSBuildProjectDirectory)\..\Video\build.cmd&quot;" />
+  </Target>
+  <ItemGroup>
+    <CameraSource Include="..\Camera\*.cpp;..\Camera\*.h;..\Camera\*.def;..\Camera\build.cmd" Exclude="..\Camera\Probe.cpp"/>
+  </ItemGroup>
+  <Target Name="BuildAlyntCamera" BeforeTargets="PrepareForBuild" Condition="'$(Platform)' == 'x64'"
+      Inputs="@(CameraSource)" Outputs="$(MSBuildProjectDirectory)\..\Camera\bin\AlyntCameraHost.dll;$(MSBuildProjectDirectory)\..\Camera\bin\AlyntCameraSource.dll">
+    <Exec Command="&quot;$(MSBuildProjectDirectory)\..\Camera\build.cmd&quot;" />
+  </Target>
+</Project>

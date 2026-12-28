@@ -1,0 +1,5 @@
+VB-CABLE is a VB-Audio application and donationware. All contributions are welcome.
+https://www.vb-cable.com/
+https://vb-audio.com/Services/licensing.htm
+Alynt Setup includes the unmodified VB-CABLE Driver Pack 46.
+The original installer runs separately if the cable is missing.

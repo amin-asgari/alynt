@@ -1,0 +1,3 @@
+WebRTC AEC3 subset from https://github.com/Enaium/webrtc-aec3 at 4252234fc2101396d30820ada8c9fc28050cc697
+Unused JSON and CPU detection shims excluded. See LICENSE and source file headers.
+MSVC portability fixes for vector access and thread id in logging. Android uses the original expressions.

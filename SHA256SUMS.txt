@@ -1,0 +1,2 @@
+5e1eb0aaff6722bd0cb3e9eab5086f6a6855fa4b9e8a5448a25915d4e698f17f  Alynt-1.4.0.apk
+ffebb47ddf57b011dcd41f41c022c04e68f30ba14905aeae5564cfbbf8c2991e  Alynt-Setup-1.4.0-x64.exe

@@ -1,0 +1,18 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <PropertyGroup>
+    <OutputType>Package</OutputType>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <Platform>x64</Platform>
+    <InstallerPlatform Condition="'$(InstallerPlatform)' == ''">x64</InstallerPlatform>
+    <AlyntVersion Condition="'$(AlyntVersion)' == ''">1.4.0</AlyntVersion>
+    <OutputName>Alynt-$(AlyntVersion)-$(InstallerPlatform)</OutputName>
+    <DefineConstants>
+      AlyntVersion=$(AlyntVersion);
+      PublishDir=$(PublishDir);
+      CameraDll=$(CameraDll)
+    </DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Package.wxs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="../Alynt.Desktop/ViewModels/ObservableObject.cs" />
+    <Compile Include="../Alynt.Desktop/Services/MicPlayout.cs" Link="Services/MicPlayout.cs" />
+    <Compile Include="CoreSmokeHarness.cs" />
+    <Compile Include="..\Alynt.Desktop\Networking\LanProtocol.cs" Link="Networking\LanProtocol.cs" />
+    <Compile Include="..\Alynt.Desktop\Networking\ProtocolCapabilities.cs" Link="Networking\ProtocolCapabilities.cs" />
+    <Compile Include="..\Alynt.Desktop\Networking\ClipboardTransfer.cs" Link="Networking\ClipboardTransfer.cs" />
+    <Compile Include="..\Alynt.Desktop\Networking\AlyntLanClient.cs" Link="Networking\AlyntLanClient.cs" />
+    <Compile Include="..\Alynt.Desktop\Networking\MediaProtocol.cs" Link="Networking\MediaProtocol.cs" />
+    <Compile Include="..\Alynt.Desktop\Networking\AlyntMediaClient.cs" Link="Networking\AlyntMediaClient.cs" />
+  </ItemGroup>
+</Project>

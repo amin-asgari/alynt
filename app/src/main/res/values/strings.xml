@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Alynt</string>
+    <string name="notification_channel_name">LAN listener</string>
+    <string name="notification_channel_description">Alynt phone listener and Windows connection status</string>
+    <string name="notification_title">Alynt is available</string>
+    <string name="notification_stopped">LAN listener is off</string>
+    <string name="notification_starting">Starting LAN listener</string>
+    <string name="notification_waiting">Waiting for Windows</string>
+    <string name="notification_authenticating">Verifying %1$s</string>
+    <string name="notification_connected">Connected to %1$s</string>
+    <string name="notification_error">LAN listener could not start</string>
+</resources>

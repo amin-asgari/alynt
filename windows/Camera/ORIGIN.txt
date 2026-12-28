@@ -1,0 +1,1 @@
+Adapted from https://github.com/smourier/VCamSample commit 58b6d4b0e0c2c97fdffd66d23e7c8da6b89f570d (MIT). Replaced frame generation, IPC, configuration, registration identity, allocator and stream state handling. See VCamSample-LICENSE.txt.
